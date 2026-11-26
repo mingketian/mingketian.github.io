@@ -1279,4 +1279,4 @@ a.doing-card:hover .d-arrow { opacity: 1; transform: translateX(3px); }
 }
 
 /* Industrial Experience page: a little more air under the title and between internships */
-.xp-page .page-title + .xp-list { margin-top: 2.25rem; gap: var(--s5); }
+.xp-page .page-title + .xp-list { margin-top: var(--s7); gap: var(--s6); }
