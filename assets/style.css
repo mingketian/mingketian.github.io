@@ -1249,3 +1249,31 @@ a.doing-card:hover .d-arrow { opacity: 1; transform: translateX(3px); }
 .pp-v2 .pp-table.steps td:first-child { white-space: nowrap; font-weight: 700; }
 .pp-v2 .pp-gallery figure a, .pp-v2 .pp-gallery img { border-radius: 0; }
 .pp-v2 .pp-gallery figcaption { font-family: var(--serif); text-align: left; }
+
+/* Navigation: Experience menu (Education Experience / Industrial Experience / Projects) */
+.site-nav .nav-sub { position: relative; }
+.nav-sub-toggle {
+  display: flex; align-items: center; gap: 0.45rem; padding: var(--s1) 0;
+  border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer;
+  font: inherit; font-size: var(--fs-body); font-weight: 600; white-space: nowrap;
+  color: rgba(255, 255, 255, 0.72); transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav-sub-toggle:hover, .nav-sub.open .nav-sub-toggle { color: #fff; }
+.nav-sub.is-current .nav-sub-toggle { color: #fff; border-bottom-color: #60a5fa; }
+.nav-caret { width: 0.38rem; height: 0.38rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.site-nav .nav-menu {
+  display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 20;
+  flex-direction: column; gap: 0; min-width: 13.5rem; margin-top: 0.6rem; padding: 0.35rem;
+  background: #fff; border: 1px solid var(--rule); border-radius: var(--radius);
+  box-shadow: 0 10px 28px rgba(11, 31, 58, 0.18);
+}
+.site-nav .nav-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -0.7rem; height: 0.7rem; }
+.nav-sub.open .nav-menu { display: flex; }
+@media (hover: hover) { .nav-sub:hover .nav-menu { display: flex; } }
+.site-nav .nav-menu a { padding: 0.5rem 0.75rem; border: 0; border-radius: 6px; color: var(--ink); font-size: var(--fs-meta); font-weight: 600; }
+.site-nav .nav-menu a:hover { background: var(--sky); color: var(--ink); }
+.site-nav .nav-menu a[aria-current="page"] { background: var(--sky); color: #1d4ed8; }
+@media (max-width: 680px) {
+  .nav-sub-toggle { font-size: var(--fs-meta); }
+  .site-nav .nav-menu { left: auto; right: 0; transform: none; }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Experience | Mingke Tian</title>
+  <meta name="description" content="Mingke Tian, undergraduate in applied mathematics, statistics, and computer science at Emory University.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mingke Tian">
+  <meta property="og:title" content="Industrial Experience | Mingke Tian">
+  <meta property="og:description" content="Mingke Tian, undergraduate in applied mathematics, statistics, and computer science at Emory University.">
+  <meta property="og:url" content="https://mingketian.github.io/industry.html">
+  <meta property="og:image" content="https://mingketian.github.io/images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/mk-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/mk-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/mk-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=20261126a">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li class="nav-sub is-current">
+          <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-experience">Experience<span class="nav-caret" aria-hidden="true"></span></button>
+          <ul class="nav-menu" id="nav-experience">
+            <li><a href="education.html">Education Experience</a></li>
+            <li><a href="industry.html" aria-current="page">Industrial Experience</a></li>
+            <li><a href="projects.html">Projects</a></li>
+          </ul>
+        </li>
+        <li><a href="activities.html">Leadership &amp; Services</a></li>
+        <li><a href="trading.html">Trading Portfolio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="xp-page">
+    <h1 class="page-title" id="page-title">Industrial Experience</h1>
+
+    <ul class="xp-list">
+      <li class="xp-card">
+        <div class="xp-main">
+          <div class="xp-head">
+            <span class="xp-logo"><img src="images/logos/siasun.png" alt="SIASUN logo"></span><div><h3>Robotics ML Intern</h3><p class="xp-org">SIASUN Robotics &amp; Automation Co., Ltd., China</p></div><span class="xp-date">Jun &ndash; Aug 2026</span>
+          </div>
+          <p class="xp-subtitle">Vision-Language-Action Policies for Parcel Picking on a Real Robot</p>
+          <div class="xp-body"><ul>
+            <li>Built an end-to-end VLA training and real-robot deployment pipeline for parcel manipulation with NVIDIA Isaac GR00T N1.7, adapting multimodal demonstrations for task-specific policy learning and 16-step action-chunk control.</li>
+            <li>Deployed GR00T N1.7-3B with PyTorch multimodal inference, validating temporal framing, GPU memory, and concurrency.</li>
+            <li>Integrated GR00T with the SIASUN control stack, mapping normalized actions to end-effector pose and gripper commands; switching absolute positions to relative deltas cut offline position error from 18.31 cm to 5.78 cm.</li>
+            <li>Collected SpaceMouse corrections at policy failures for DAgger-style post-training, raising autonomous success from about 30% to 55% and cutting interventions from about 70% to 35%.</li>
+          </ul></div>
+          <ul class="project-tags" aria-label="Technologies"><li>Isaac GR00T N1.7</li><li>VLA</li><li>PyTorch</li><li>DAgger</li><li>Imitation Learning</li><li>Action Chunking</li></ul><div class="project-links"><a href="https://github.com/mingketian/VLA-training-and-real-robot-deployment-for-parcel-manipulation" target="_blank" rel="noopener">Code<span aria-hidden="true"> &#8599;</span></a></div>
+        </div>
+      </li>
+      <li class="xp-card">
+        <div class="xp-main">
+          <div class="xp-head">
+            <span class="xp-logo"><img src="images/logos/ricoh.png" alt="Ricoh logo"></span><div><h3>AI/Machine Learning Engineer Intern (Co-op)</h3><p class="xp-org">Ricoh USA, Atlanta, GA</p></div><span class="xp-date">Sep &ndash; Dec 2025</span>
+          </div>
+          <p class="xp-subtitle">Cross-Page State for Long-Document Multimodal Extraction</p>
+          <div class="xp-body"><ul>
+            <li>Built a long-document multimodal extraction system on AWS SageMaker with Qwen3-VL-7B, fusing OCR and layout signals for schema-constrained extraction across about 600 enterprise documents (3.2K pages).</li>
+            <li>Engineered cross-page state tracking for fields and evidence, preserving context without repeated full-document inference.</li>
+            <li>LoRA-tuned Qwen on 2.4K page groups: weighted F1 86.7% &rarr; 92.3% and schema validity 93.4% &rarr; 98.6%.</li>
+            <li>Built a retrieval and evidence-attribution harness linking each value to its source page; cross-page field accuracy rose from 78.9% to 88.7% and citation precision from 87.9% to 94.2%.</li>
+            <li>Built an MLflow evaluation pipeline; prompt caching cut processing time by 20.2% with F1 within 0.3 points of peak.</li>
+          </ul></div>
+          <ul class="project-tags" aria-label="Technologies"><li>Qwen3-VL-7B</li><li>LoRA</li><li>AWS SageMaker</li><li>MLflow</li><li>OCR</li><li>Retrieval</li></ul><div class="project-links"><a href="https://github.com/mingketian/Long-document-multimodal-extraction-system" target="_blank" rel="noopener">Code<span aria-hidden="true"> &#8599;</span></a><a href="https://github.com/mingketian/Fork-Update-Agent-" target="_blank" rel="noopener">Release agent<span aria-hidden="true"> &#8599;</span></a></div>
+        </div>
+      </li>
+      <li class="xp-card">
+        <div class="xp-main">
+          <div class="xp-head">
+            <span class="xp-logo is-dark"><img src="images/logos/innova-ai.png" alt="Innova AI Tech logo"></span><div><h3>AI Engineer Intern</h3><p class="xp-org">Innova AI Tech LLC, San Francisco, CA</p></div><span class="xp-date">Jun &ndash; Aug 2025</span>
+          </div>
+          
+          <div class="xp-body"><ul>
+            <li>Built and deployed a LangChain-orchestrated agent platform for enterprise knowledge access and workflow automation, with intent routing, task planning, persona control, and tool calling, served through FastAPI and Docker.</li>
+            <li>Implemented a production RAG pipeline with FAISS and Chroma, adaptive semantic chunking, hybrid retrieval, and reranking, reaching 93.4% top-3 recall and 90.2% citation coverage.</li>
+            <li>Integrated Slack and Google Calendar and Tasks for natural-language scheduling, handling about 78% of routine employee requests and cutting scheduling time by about 65%.</li>
+            <li>Built an evaluation and reliability harness for routing, tool accuracy, retrieval, and task success; streaming and async concurrency kept p95 time to first token under 900 ms with a tool-error rate below 0.6%.</li>
+          </ul></div>
+          <ul class="project-tags" aria-label="Technologies"><li>LangChain</li><li>RAG</li><li>FAISS</li><li>FastAPI</li><li>Docker</li><li>Chroma</li><li>Tool Calling</li></ul>
+        </div>
+      </li>
+      <li class="xp-card">
+        <div class="xp-main">
+          <div class="xp-head">
+            <span class="xp-logo"><img src="images/logos/neusoft.png" alt="Neusoft logo"></span><div><h3>Data Scientist Intern</h3><p class="xp-org">Neusoft, Shanghai, China</p></div><span class="xp-date">Jun &ndash; Aug 2024</span>
+          </div>
+          <div class="xp-body"><ul>
+            <li>Performed EDA and feature engineering on multi-source engineering progress, cost, and 3D-scene operational data for the Shanghai Airport Group flight status perception visualization project, unifying heterogeneous records into an analytical dataset for PMO reporting and cost control.</li>
+            <li>Developed tree-based ensemble models (Random Forest, XGBoost) and LSTM-based sequence models to characterize engineering progress and cost trends, evaluated using MAE, RMSE, and R&sup2; to assess predictive accuracy.</li>
+            <li>Partnered with the airport business team to translate modeling outputs into 3D scene visualization improvements, bridging quantitative findings with operational implementation.</li>
+            <li>Presented data-backed insights to the PMO to support engineering progress tracking and cost control decision-making.</li>
+          </ul></div>
+          <ul class="project-tags" aria-label="Technologies"><li>EDA</li><li>Feature Engineering</li><li>Random Forest</li><li>XGBoost</li><li>LSTM</li><li>Time Series</li></ul>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>&copy; 2026 Mingke Tian</span>
+      <span>Last updated October 2026</span>
+    </div>
+  </footer>
+  <script src="assets/site.js?v=20261126a" defer></script>
+</body>
+</html>

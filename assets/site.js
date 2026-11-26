@@ -99,3 +99,14 @@
     window.addEventListener('scroll', spy, { passive: true });
   }
 })();
+
+/* Navigation: the Experience item opens a small menu on click or tap (hover also opens it on desktop) */
+(function () {
+  document.querySelectorAll('.nav-sub').forEach(function (item) {
+    var btn = item.querySelector('.nav-sub-toggle');
+    function set(open) { item.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!item.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!item.contains(e.target)) set(false); });
+    item.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); btn.focus(); } });
+  });
+})();

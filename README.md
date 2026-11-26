@@ -12,7 +12,10 @@ Live site: **https://mingketian.github.io/** (GitHub Pages, branch `main`, folde
 | `cv.html` | CV page (embeds `cv.pdf`) |
 | `research.html` | Publications and manuscripts |
 | `research-*.html` | Detailed page for each paper |
-| `experience.html` | Education, internships, technical skills, projects |
+| `education.html` | Education, awards, technical skills |
+| `industry.html` | Industrial experience (internships) |
+| `projects.html` | Projects |
+| `experience.html` | Redirect to the three pages above (keeps old links working) |
 | `project-*.html` | Detailed page for each project |
 | `activities.html` | Leadership & Services |
 | `trading.html` | Trading Portfolio (data in `assets/pm-data.js`, normalized, no dollar amounts) |
