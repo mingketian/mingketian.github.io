@@ -15,6 +15,7 @@ Live site: **https://mingketian.github.io/** (GitHub Pages, branch `main`, folde
 | `education.html` | Education, awards, technical skills |
 | `industry.html` | Industrial experience (internships) |
 | `projects.html` | Projects |
+| `project-dtft.html` | Decision-Targeted Fine-Tuning project page |
 | `experience.html` | Redirect to the three pages above (keeps old links working) |
 | `project-*.html` | Detailed page for each project |
 | `activities.html` | Leadership & Services |
