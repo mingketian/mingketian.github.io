@@ -56,10 +56,10 @@
           </div>
           <p class="xp-subtitle">Vision-Language-Action Policies for Parcel Picking on a Real Robot</p>
           <div class="xp-body"><ul>
-            <li>Built an end-to-end VLA training and real-robot deployment pipeline for parcel manipulation with NVIDIA Isaac GR00T N1.7, adapting multimodal demonstrations for task-specific policy learning and 16-step action-chunk control.</li>
-            <li>Deployed GR00T N1.7-3B with PyTorch multimodal inference, validating temporal framing, GPU memory, and concurrency.</li>
-            <li>Integrated GR00T with the SIASUN control stack, mapping normalized actions to end-effector pose and gripper commands; switching absolute positions to relative deltas cut offline position error from 18.31 cm to 5.78 cm.</li>
-            <li>Collected SpaceMouse corrections at policy failures for DAgger-style post-training, raising autonomous grasp-and-lift success from about 30% to 55% and reducing human intervention.</li>
+            <li>Built a PyTorch training and deployment pipeline with NVIDIA Isaac GR00T N1.7, adapting multimodal demonstrations for task-specific parcel grasping and lifting.</li>
+            <li>Deployed GR00T N1.7-3B for multimodal inference, validating temporal input configurations, GPU memory usage, and concurrent inference.</li>
+            <li>Integrated 16-step action chunks with the SIASUN control stack, mapping policy outputs to relative end-effector translations, rotation increments, and gripper commands.</li>
+            <li>Aggregated SpaceMouse corrections at policy failures for DAgger-style post-training, raising autonomous grasp-and-lift success from about 30% to 55% and reducing human intervention.</li>
           </ul></div>
           <ul class="project-tags" aria-label="Technologies"><li>Isaac GR00T N1.7</li><li>VLA</li><li>PyTorch</li><li>DAgger</li><li>Imitation Learning</li><li>Action Chunking</li></ul><div class="project-links"><a href="https://github.com/mingketian/VLA-training-and-real-robot-deployment-for-parcel-manipulation" target="_blank" rel="noopener">Code<span aria-hidden="true"> &#8599;</span></a></div>
         </div>
