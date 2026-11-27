@@ -71,11 +71,11 @@
           </div>
           <p class="xp-subtitle">Cross-Page State for Long-Document Multimodal Extraction</p>
           <div class="xp-body"><ul>
-            <li>Built a long-document multimodal extraction system on AWS SageMaker with Qwen2.5-VL-7B, fusing OCR and layout signals for schema-constrained extraction across about 600 enterprise documents (3.2K pages).</li>
-            <li>Engineered cross-page state tracking for fields and evidence, preserving context without repeated full-document inference.</li>
-            <li>LoRA-tuned Qwen on 2.4K page groups: weighted F1 86.7% &rarr; 92.3% and schema validity 93.4% &rarr; 98.6%.</li>
-            <li>Built a retrieval and evidence-attribution harness linking each value to its source page; cross-page field accuracy rose from 78.9% to 88.7% and citation precision from 87.9% to 94.2%.</li>
-            <li>Built an MLflow evaluation pipeline; prompt caching cut processing time by 20.2% with F1 within 0.3 points of peak.</li>
+            <li>Built a schema-constrained long-document extraction system on AWS SageMaker with Qwen2.5-VL-7B, combining OCR and layout signals across ~600 enterprise documents (3.2K pages).</li>
+            <li>Designed cross-page state to carry fields, evidence, and table continuations between page groups, preserving context without repeated full-document inference.</li>
+            <li>LoRA-tuned Qwen on 2.4K labeled page groups, raising weighted F1 from 86.7% to 92.3% and schema-valid output rate from 93.4% to 98.6%.</li>
+            <li>Built relevant-page retrieval and evidence attribution linking values to source pages; cross-page field accuracy rose from 78.9% to 88.7% and citation precision from 87.9% to 94.2%.</li>
+            <li>Built an MLflow evaluation pipeline; caching, bounded page groups, and validation-driven early exit cut processing time by 20.2%, with weighted F1 0.3 percentage points below peak.</li>
           </ul></div>
           <ul class="project-tags" aria-label="Technologies"><li>Qwen2.5-VL-7B</li><li>LoRA</li><li>AWS SageMaker</li><li>MLflow</li><li>OCR</li><li>Retrieval</li></ul><div class="project-links"><a href="https://github.com/mingketian/Long-document-multimodal-extraction-system" target="_blank" rel="noopener">Code<span aria-hidden="true"> &#8599;</span></a><a href="https://github.com/mingketian/Fork-Update-Agent-" target="_blank" rel="noopener">Release agent<span aria-hidden="true"> &#8599;</span></a></div>
         </div>
