@@ -61,8 +61,8 @@
     </header>
 
         <figure class="pp-figure fig-lg">
-          <a href="images/projects/dtft-architecture.png" target="_blank" rel="noopener" title="Open full-size figure"><img src="images/projects/dtft-architecture.png" width="1754" height="896" alt="Architecture: clinical inputs are encoded into a shared decision state, which is adapted jointly by multihorizon outcome alignment and a preference-conditioned IQL actor that outputs probabilities over nine treatments." loading="lazy"></a>
-          <figcaption><b>Figure 1.</b> Decision-targeted fine-tuning. (A&ndash;B) Clinical history and a recurrent treatment memory form the shared decision state. (C&ndash;D) Outcome supervision and preference-conditioned IQL adapt it jointly. (E) The actor samples a treatment. Outcome heads are used only in training.</figcaption>
+          <a href="images/projects/dtft-architecture-v2.png" target="_blank" rel="noopener" title="Open full-size figure"><img src="images/projects/dtft-architecture-v2.png" width="2400" height="1110" alt="Architecture: vitals and labs pass through GRU-D and radiology reports through ClinicalBERT with trainable Q/V LoRA; temporal fusion with static and documentation timing gives phi_j, which is added to the recurrent treatment memory to form the shared state b_j. An outcome loss over intermediate and terminal heads and a preference-conditioned IQL loss both send gradients back into the LoRA adapters; the actor maps b_j and preference w to one of nine fluid-by-vasopressor treatments." loading="lazy"></a>
+          <figcaption><b>Figure 1.</b> Decision-targeted fine-tuning. Vitals and labs (GRU-D), radiology reports (ClinicalBERT with trainable Q/V LoRA), and static timing are fused into \(\phi_j\) and combined with the recurrent treatment memory to give the shared state \(b_j=\phi_j+P_\theta(z_j)\). The outcome loss (training only) and the preference-conditioned IQL loss both backpropagate into the same LoRA adapters (red arrows); the actor maps \(b_j\) and the preference \(w\) to one of nine fluid &times; vasopressor treatments.</figcaption>
         </figure>
 
     <div class="pp-layout">
