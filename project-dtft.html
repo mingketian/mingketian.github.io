@@ -51,7 +51,7 @@
       <p class="paper-badges"><span class="badge review">Team project &middot; Offline reinforcement learning</span></p>
       <h1>Decision-Targeted Fine-Tuning of Multimodal Foundation Models for Multi-Objective Decision Making under Partial Observability</h1>
       <p class="pp-affil">ClinicalBERT &middot; LoRA &middot; GRU-D &middot; Implicit Q-Learning &middot; MIMIC-IV</p>
-      <div class="pp-buttons"><a class="pp-btn" href="#sec-1">Problem</a><a class="pp-btn" href="#sec-2">Method</a></div>
+      <div class="pp-buttons"><a class="pp-btn" href="posters/dtft-poster.pdf" target="_blank" rel="noopener">Poster PDF<span aria-hidden="true">&nbsp;&#8599;</span></a><a class="pp-btn" href="#sec-1">Problem</a><a class="pp-btn" href="#sec-2">Method</a></div>
       <dl class="pp-facts">
         <div><dt>Problem</dt><dd>Multi-objective ICU treatment decisions from partially observed patients</dd></div>
         <div><dt>Data</dt><dd>MIMIC-IV and MIMIC-IV-Note, retrospective</dd></div>
@@ -61,8 +61,8 @@
     </header>
 
         <figure class="pp-figure fig-lg">
-          <a href="images/projects/dtft-architecture-v2.png" target="_blank" rel="noopener" title="Open full-size figure"><img src="images/projects/dtft-architecture-v2.png" width="2400" height="1110" alt="Architecture: vitals and labs pass through GRU-D and radiology reports through ClinicalBERT with trainable Q/V LoRA; temporal fusion with static and documentation timing gives phi_j, which is added to the recurrent treatment memory to form the shared state b_j. An outcome loss over intermediate and terminal heads and a preference-conditioned IQL loss both send gradients back into the LoRA adapters; the actor maps b_j and preference w to one of nine fluid-by-vasopressor treatments." loading="lazy"></a>
-          <figcaption><b>Figure 1.</b> Decision-targeted fine-tuning. Vitals and labs (GRU-D), radiology reports (ClinicalBERT with trainable Q/V LoRA), and static timing are fused into \(\phi_j\) and combined with the recurrent treatment memory to give the shared state \(b_j=\phi_j+P_\theta(z_j)\). The outcome loss (training only) and the preference-conditioned IQL loss both backpropagate into the same LoRA adapters (red arrows); the actor maps \(b_j\) and the preference \(w\) to one of nine fluid &times; vasopressor treatments.</figcaption>
+          <a href="posters/dtft-poster.pdf" target="_blank" rel="noopener" title="Open the poster (PDF)"><img src="images/projects/dtft-poster.jpg" width="3200" height="1734" alt="Course poster for Decision-Targeted Fine-Tuning (CS371W, Emory University): task and approach, introduction, results on how well decision-targeted fine-tuning works, analysis of where the gain comes from, and conclusion." loading="lazy"></a>
+          <figcaption><b>Figure 1.</b> Poster (CS371W, Emory University). Click to open the full PDF.</figcaption>
         </figure>
 
     <div class="pp-layout">
