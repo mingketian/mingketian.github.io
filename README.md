@@ -27,5 +27,5 @@ Styles: `assets/style.css`; small behaviors: `assets/site.js`; math: KaTeX in `a
 
 | Put this file | It appears |
 |---|---|
-| `papers/<paper>.pdf` | The PDF buttons on the Research pages (currently hidden with HTML comments) |
+| `papers/magi.pdf` | MAGI paper PDF (its PDF button is still hidden; the other papers link to arXiv, OpenReview, or Drive) |
 | `videos/<paper>-pitch.mp4` | The pitch-video slot at the top of each research page (currently commented out) |
