@@ -16,6 +16,7 @@ Live site: **https://mingketian.github.io/** (GitHub Pages, branch `main`, folde
 | `industry.html` | Industrial experience (internships) |
 | `projects.html` | Projects |
 | `project-dtft.html` | Decision-Targeted Fine-Tuning project page |
+| `project-lens-calibration.html` | Training-Free Lens Self-Calibration project page (CS 442 paper PDF at `papers/lens-self-calibration.pdf`) |
 | `experience.html` | Redirect to the three pages above (keeps old links working) |
 | `project-*.html` | Detailed page for each project |
 | `activities.html` | Leadership & Services |
