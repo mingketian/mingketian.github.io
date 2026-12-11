@@ -1,5 +1,5 @@
 /* Track-record dashboard (Interests page) */
-.tr { --tr-main: #0b1f3a; --tr-btc: #d97706; --tr-eth: #2563eb; --tr-xrp: #7c3aed; --tr-doge: #b45309; --tr-bnb: #0f766e; --tr-sol: #15803d; --tr-up: #0891b2; --tr-down: #e11d48;
+.tr { --tr-main: #0b1f3a; --tr-btc: #d97706; --tr-eth: #2563eb; --tr-xrp: #7c3aed; --tr-doge: #b45309; --tr-bnb: #0f766e; --tr-sol: #15803d; --tr-crypto: #2563eb; --tr-fx: #d97706; --tr-commodities: #0f766e; --tr-other: #64748b; --tr-up: #0891b2; --tr-down: #e11d48;
   margin-top: var(--s5); }
 .tr[data-active="btc"] { --tr-main: var(--tr-btc); }
 .tr[data-active="eth"] { --tr-main: var(--tr-eth); }
@@ -7,6 +7,9 @@
 .tr[data-active="doge"] { --tr-main: var(--tr-doge); }
 .tr[data-active="bnb"] { --tr-main: var(--tr-bnb); }
 .tr[data-active="sol"] { --tr-main: var(--tr-sol); }
+.tr[data-active="crypto"] { --tr-main: var(--tr-crypto); }
+.tr[data-active="fx"] { --tr-main: var(--tr-fx); }
+.tr[data-active="commodities"] { --tr-main: var(--tr-commodities); }
 
 .tr-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s3) var(--s5); }
 .tr-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--cyan-deep); font-size: var(--fs-label); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -28,6 +31,9 @@
 .tr-seg button[data-series="doge"] i { background: var(--tr-doge); }
 .tr-seg button[data-series="bnb"] i { background: var(--tr-bnb); }
 .tr-seg button[data-series="sol"] i { background: var(--tr-sol); }
+.tr-seg button[data-series="crypto"] i { background: var(--tr-crypto); }
+.tr-seg button[data-series="fx"] i { background: var(--tr-fx); }
+.tr-seg button[data-series="commodities"] i { background: var(--tr-commodities); }
 .tr-seg button[data-series="all"] i { background: var(--navy); }
 
 .tr-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s5); }
@@ -48,7 +54,7 @@
 .tr-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .tr-main { stroke: var(--tr-main); stroke-width: 2.6; }
 .tr-sub { stroke-width: 1.6; opacity: 0.9; }
-.tr-sub.tr-btc { stroke: var(--tr-btc); } .tr-sub.tr-eth { stroke: var(--tr-eth); } .tr-sub.tr-xrp { stroke: var(--tr-xrp); } .tr-sub.tr-doge { stroke: var(--tr-doge); } .tr-sub.tr-bnb { stroke: var(--tr-bnb); } .tr-sub.tr-sol { stroke: var(--tr-sol); }
+.tr-sub.tr-btc { stroke: var(--tr-btc); } .tr-sub.tr-eth { stroke: var(--tr-eth); } .tr-sub.tr-xrp { stroke: var(--tr-xrp); } .tr-sub.tr-doge { stroke: var(--tr-doge); } .tr-sub.tr-bnb { stroke: var(--tr-bnb); } .tr-sub.tr-sol { stroke: var(--tr-sol); } .tr-sub.tr-crypto { stroke: var(--tr-crypto); } .tr-sub.tr-fx { stroke: var(--tr-fx); } .tr-sub.tr-commodities { stroke: var(--tr-commodities); }
 .tr-end { fill: var(--tr-main); stroke: #fff; stroke-width: 2; }
 .tr-bars .up { fill: var(--tr-up); } .tr-bars .down { fill: var(--tr-down); }
 .tr-cross { stroke: #9fb2c0; stroke-width: 1; stroke-dasharray: 3 3; }
@@ -60,7 +66,7 @@
 .tr-tip span.sub { font-size: 0.75rem; }
 .tr-tip em { margin-left: auto; padding-left: 0.75rem; color: var(--ink); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tr-tip .sw { width: 8px; height: 8px; border-radius: 50%; background: var(--tr-main); }
-.tr-tip .sw.tr-btc { background: var(--tr-btc); } .tr-tip .sw.tr-eth { background: var(--tr-eth); } .tr-tip .sw.tr-xrp { background: var(--tr-xrp); } .tr-tip .sw.tr-doge { background: var(--tr-doge); } .tr-tip .sw.tr-bnb { background: var(--tr-bnb); } .tr-tip .sw.tr-sol { background: var(--tr-sol); }
+.tr-tip .sw.tr-btc { background: var(--tr-btc); } .tr-tip .sw.tr-eth { background: var(--tr-eth); } .tr-tip .sw.tr-xrp { background: var(--tr-xrp); } .tr-tip .sw.tr-doge { background: var(--tr-doge); } .tr-tip .sw.tr-bnb { background: var(--tr-bnb); } .tr-tip .sw.tr-sol { background: var(--tr-sol); } .tr-tip .sw.tr-crypto { background: var(--tr-crypto); } .tr-tip .sw.tr-fx { background: var(--tr-fx); } .tr-tip .sw.tr-commodities { background: var(--tr-commodities); }
 .tr-tip .sw.tr-all { background: var(--navy); } .tr-tip .sw-day { border-radius: 2px; background: var(--tr-up); }
 
 .tr-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; padding: var(--s3) var(--s1) var(--s3); color: var(--muted); font-size: 0.75rem; font-weight: 600; }
@@ -68,12 +74,28 @@
 .tr-legend i { width: 14px; height: 3px; border-radius: 2px; background: var(--tr-main); }
 .tr-legend i.bar { width: 8px; height: 10px; border-radius: 2px; background: var(--tr-up); }
 .tr-legend i.bar.down { background: var(--tr-down); }
-.tr-legend i.btc { background: var(--tr-btc); } .tr-legend i.eth { background: var(--tr-eth); } .tr-legend i.xrp { background: var(--tr-xrp); } .tr-legend i.doge { background: var(--tr-doge); } .tr-legend i.bnb { background: var(--tr-bnb); } .tr-legend i.sol { background: var(--tr-sol); }
+.tr-legend i.btc { background: var(--tr-btc); } .tr-legend i.eth { background: var(--tr-eth); } .tr-legend i.xrp { background: var(--tr-xrp); } .tr-legend i.doge { background: var(--tr-doge); } .tr-legend i.bnb { background: var(--tr-bnb); } .tr-legend i.sol { background: var(--tr-sol); } .tr-legend i.crypto { background: var(--tr-crypto); } .tr-legend i.fx { background: var(--tr-fx); } .tr-legend i.commodities { background: var(--tr-commodities); }
 .tr[data-active]:not([data-active="all"]) .tr-legend .multi { display: none; }
 
 .tr-mix { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin-top: var(--s5); }
 .tr-mix h4 { color: var(--ink); font-size: var(--fs-label); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.tr-share { display: flex; height: 2.4rem; overflow: hidden; border-radius: 10px; }
+/* contributions can be negative, so they are rows scaled by the largest absolute
+   one, not slices of a whole */
+.tr-share { display: grid; gap: 0.4rem; }
+.trc-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: 0.6rem; }
+.trc-name { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink); font-size: 0.8125rem; font-weight: 700; }
+.trc-name .sw { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.trc-track { height: 0.85rem; border-radius: 5px; background: var(--sky); overflow: hidden; }
+.trc-fill { display: block; height: 100%; border-radius: 5px; }
+.trc-row.neg .trc-fill { opacity: 0.55; }
+.trc-val { text-align: right; color: var(--ink); font-size: 0.8125rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.trc-row.neg .trc-val { color: var(--tr-down); }
+.trc-fill.tr-crypto { background: var(--tr-crypto); } .trc-fill.tr-fx { background: var(--tr-fx); }
+.trc-fill.tr-commodities { background: var(--tr-commodities); } .trc-fill.tr-other { background: var(--tr-other); }
+.trc-name .sw.tr-crypto { background: var(--tr-crypto); } .trc-name .sw.tr-fx { background: var(--tr-fx); }
+.trc-name .sw.tr-commodities { background: var(--tr-commodities); } .trc-name .sw.tr-other { background: var(--tr-other); }
+@media (max-width: 560px) { .trc-row { grid-template-columns: 6.5rem minmax(0, 1fr) 3.8rem; gap: 0.4rem; } }
+.tr-share-old { display: flex; height: 2.4rem; overflow: hidden; border-radius: 10px; }
 .tr-share .seg { display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-width: 0; color: #fff; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tr-share .seg b { font-weight: 800; letter-spacing: 0.02em; opacity: 0.85; }
 .tr-share .seg + .seg { border-left: 2px solid var(--surface); }
@@ -87,7 +109,9 @@
   .tr-kpis dd { font-size: 1.3rem; }
   /* a flex row cannot shrink buttons below their label, so it spilled past the card
      and the last market was unreachable; a grid wraps them at an even width instead */
-  .tr-seg { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  /* auto-fit so the column count follows the labels: four short ones fit a row,
+     a long one like "Commodities" gets a wider cell instead of being clipped */
+  .tr-seg { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 3px; }
   .tr-seg button { justify-content: center; padding: 0.4rem 0.4rem; }
   .tr-share .seg b { display: none; }
 }
