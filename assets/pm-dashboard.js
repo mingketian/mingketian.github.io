@@ -8,7 +8,6 @@
     || Object.keys((window.PM_DATA || {}).daily || {}).filter(function (k) { return k !== 'all'; });
   var SERIES = { all: 'All markets' };
   ASSETS.forEach(function (a) { SERIES[a] = a.toUpperCase(); });
-  if (D.labels) for (var _k in D.labels) SERIES[_k] = D.labels[_k];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var key = 'all', hoverIdx = null;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -25,9 +24,6 @@
   }
   function cumulative(arr) { var s = 0; return arr.map(function (v) { s += v; return s; }); }
   function pct(v, dp) { return (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(dp == null ? 1 : dp) + '%'; }
-  /* the series are percentages of deposited capital; past a few hundred percent a
-     multiple reads better than a percentage, and the cumulative curve lives there */
-  function mult(v, dp) { return (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v / 100).toFixed(dp == null ? 1 : dp) + '\u00d7'; }
 
   /* indicators */
   function setKpis() {
@@ -37,8 +33,7 @@
       sharpe: [stats(key).sharpe.toFixed(1), 'daily results, annualized'],
       payoff: [k.payoff.toFixed(1) + '\u00d7', 'average win \u00f7 average loss'],
       win: [k.winRate.toFixed(0) + '%', 'of ' + k.markets.toLocaleString('en-US') + ' markets settled in profit'],
-      pull: [k.pullbackOfPeak == null ? '\u2014' : k.pullbackOfPeak.toFixed(0) + '%',
-             k.pullbackOfPeak == null ? 'never rose above its starting point' : 'deepest fall from the highest point reached'],
+      pull: [k.pullback.toFixed(1) + '%', 'deepest dip below the running peak'],
       streak: [k.streak + (k.streak === 1 ? ' day' : ' days'), 'longest run of profitable days']
     };
     Object.keys(map).forEach(function (id) {
@@ -50,7 +45,7 @@
     var scope = root.querySelector('[data-tr-scope]');
     if (scope) scope.textContent = key === 'all'
       ? 'All markets \u00b7 ' + D.kpis.all.fills.toLocaleString('en-US') + ' fills'
-      : SERIES[key] + ' \u00b7 ' + mult(k.pnlPctOfDeposits) + ' of deposited capital \u00b7 ' + k.fills.toLocaleString('en-US') + ' fills';
+      : SERIES[key] + ' \u00b7 ' + k.share.toFixed(1) + '% of the total result \u00b7 ' + k.fills.toLocaleString('en-US') + ' fills';
     /* the growth line is a whole-portfolio figure; sitting directly under a single
        market's scope line it reads as that market's multiple, so hide it there */
     var growth = root.querySelector('.tr-growth');
@@ -75,10 +70,10 @@
     if (list) list.innerHTML = [
       ['Sharpe ratio', S.sharpe.toFixed(1), 'mean \u00f7 standard deviation of daily results, \u00d7 \u221a365'],
       ['Profit factor', k.profitFactor.toFixed(2), 'total gains \u00f7 total losses; above 1 means profitable'],
-      ['Max drawdown', k.pullbackOfPeak == null ? '\u2014' : '\u2212' + k.pullbackOfPeak.toFixed(0) + '%', 'largest fall from a previous high'],
-      ['Best day', mult(S.best, 2), 'single largest daily gain'],
-      ['Trading P&L', mult(k.pnlPctOfDeposits), 'fills and settlements only \u00f7 deposited capital'],
-      ['Average up / down day', mult(S.avgWin, 2) + ' / ' + mult(S.avgLoss, 2), 'mean result on profitable and losing days']
+      ['Max drawdown', pct(Math.min.apply(null, S.dd)), 'largest fall below a previous high'],
+      ['Best day', pct(S.best, 2), 'single largest daily gain'],
+      ['Net PnL', (D.pnlPctOfDeposits * k.share / 1e4).toFixed(1) + '\u00d7', 'net trading profit after fees \u00f7 deposited capital'],
+      ['Average up / down day', pct(S.avgWin, 2) + ' / ' + pct(S.avgLoss, 2), 'mean result on profitable and losing days']
     ].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd><small>' + r[2] + '</small></div>'; }).join('');
   }
 
@@ -100,10 +95,7 @@
     var cums = {}; series.forEach(function (s) { cums[s] = cumulative(D.daily[s]); });
     var hi = Math.max.apply(null, series.map(function (s) { return Math.max.apply(null, cums[s]); }));
     var lo = Math.min(0, Math.min.apply(null, series.map(function (s) { return Math.min.apply(null, cums[s]); })));
-    var span = Math.max(hi - lo, 1e-9), raw = span / 6;
-    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
-    var tick = [1, 2, 2.5, 5, 10].reduce(function (best, m) {
-      return Math.abs(m * mag - raw) < Math.abs(best - raw) ? m * mag : best; }, mag);
+    var tick = hi > 60 ? 25 : hi > 24 ? 10 : 5;
     var top100 = Math.ceil(hi / tick) * tick;
     var maxY = Math.max(hi * 1.04, top100 === Math.ceil(hi) ? top100 * 1.02 : hi * 1.04), minY = lo < 0 ? lo * 1.15 : 0;
     var y = function (v) { return top + mainH - (v - minY) / (maxY - minY) * mainH; };
@@ -115,8 +107,7 @@
     for (var i = 0; i < ticks.length; i++) {
       var v = ticks[i], yy = y(v);
       el('line', { x1: M.l, x2: W - M.r, y1: yy, y2: yy }, g);
-      var t = el('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tr-axis' }, g);
-      t.textContent = (v < 0 ? '\u2212' : '') + Math.abs(v / 100).toFixed(Math.abs(tick) < 100 ? 1 : 0) + '\u00d7';
+      var t = el('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tr-axis' }, g); t.textContent = Math.round(v) + '%';
     }
     /* month ticks; the rules are always drawn, the labels only where they carry
        information: the end label already names its own month, so a tick landing in
@@ -185,9 +176,9 @@
       cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
       dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(mc[i])); dot.setAttribute('visibility', 'visible');
       var rows = '<b>' + fmtDate(D.dates[i], true) + '</b>' +
-        '<span><i class="sw tr-' + mainKey + '"></i>Cumulative<em>' + mult(mc[i]) + '</em></span>' +
-        '<span><i class="sw sw-day"></i>That day<em>' + (D.active[mainKey][i] ? mult(D.daily[mainKey][i], 2) : 'no trades') + '</em></span>';
-      if (key === 'all') ASSETS.forEach(function (s) { rows += '<span class="sub"><i class="sw tr-' + s + '"></i>' + SERIES[s] + '<em>' + mult(cums[s][i]) + '</em></span>'; });
+        '<span><i class="sw tr-' + mainKey + '"></i>Cumulative<em>' + mc[i].toFixed(1) + '%</em></span>' +
+        '<span><i class="sw sw-day"></i>That day<em>' + (D.active[mainKey][i] ? pct(D.daily[mainKey][i], 2) : 'no trades') + '</em></span>';
+      if (key === 'all') ASSETS.forEach(function (s) { rows += '<span class="sub"><i class="sw tr-' + s + '"></i>' + SERIES[s] + '<em>' + cums[s][i].toFixed(1) + '%</em></span>'; });
       tip.innerHTML = rows; tip.hidden = false;
       var bw = box.clientWidth, tx = x(i) / W * bw, tw = tip.offsetWidth;
       tip.style.left = Math.min(bw - tw - 4, Math.max(4, tx + (tx > bw * 0.6 ? -tw - 14 : 14))) + 'px';
@@ -218,7 +209,7 @@
       end.style.opacity = 0; setTimeout(function () { end.style.transition = 'opacity .3s'; end.style.opacity = 1; }, 1300);
     }
     var sum = root.querySelector('[data-tr-summary]');
-    if (sum) sum.textContent = SERIES[key] + ': cumulative trading result as a multiple of deposited capital, from ' + fmtDate(D.dates[0], true) + ' to ' + fmtDate(D.dates[n - 1], true) + ', ending at ' + mult(mc[n - 1]) + '. ' +
+    if (sum) sum.textContent = SERIES[key] + ': cumulative result indexed to 100% at the end of the period, from ' + fmtDate(D.dates[0], true) + ' to ' + fmtDate(D.dates[n - 1], true) + '. ' +
       D.kpis[key].profitableShare.toFixed(0) + '% of trading days were profitable; Sharpe ratio ' + stats(key).sharpe.toFixed(1) + '.';
   }
 
@@ -226,15 +217,12 @@
   function shares() {
     var bar = root.querySelector('[data-tr-share]');
     if (!bar) return;
-    var rows = ASSETS.filter(function (s) { return D.kpis[s]; })
-      .sort(function (a, b) { return D.kpis[b].pnlPctOfDeposits - D.kpis[a].pnlPctOfDeposits; });
-    var biggest = Math.max.apply(null, rows.map(function (s) { return Math.abs(D.kpis[s].pnlPctOfDeposits); })) || 1;
-    bar.innerHTML = rows.map(function (s) {
-      var v = D.kpis[s].pnlPctOfDeposits, w = Math.max(Math.abs(v) / biggest * 100, 1.5);
-      return '<div class="trc-row' + (v < 0 ? ' neg' : '') + '">' +
-             '<span class="trc-name"><i class="sw tr-' + s + '"></i>' + SERIES[s] + '</span>' +
-             '<span class="trc-track"><span class="trc-fill tr-' + s + '" style="width:' + w.toFixed(1) + '%"></span></span>' +
-             '<span class="trc-val">' + mult(v) + '</span></div>';
+    bar.innerHTML = ASSETS.filter(function (s) { return D.kpis[s] && D.kpis[s].share > 0; })
+      .sort(function (a, b) { return D.kpis[b].share - D.kpis[a].share; })
+      .map(function (s) {
+      var sh = D.kpis[s].share;
+      var label = sh >= 6 ? '<b>' + SERIES[s] + '</b>' + sh.toFixed(1) + '%' : '';
+      return '<span class="seg tr-' + s + '" style="flex-basis:' + sh + '%" title="' + SERIES[s] + ' ' + sh.toFixed(1) + '%">' + label + '</span>';
     }).join('');
   }
 
